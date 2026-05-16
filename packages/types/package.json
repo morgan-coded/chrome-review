@@ -1,0 +1,32 @@
+{
+  "name": "@chrome-review/types",
+  "version": "0.1.0",
+  "description": "Shared TypeScript types for chrome-review (AnalyzerReport, ApiUsage, ManifestAnalysis, etc.). 0.x — UNSTABLE schema contract.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/morgan-coded/Chrome-Review.git",
+    "directory": "packages/types"
+  },
+  "homepage": "https://github.com/morgan-coded/Chrome-Review#readme",
+  "bugs": "https://github.com/morgan-coded/Chrome-Review/issues",
+  "keywords": ["chrome-extension", "mv3", "static-analysis", "types"],
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist/**/*.js", "dist/**/*.d.ts", "LICENSE", "README.md"],
+  "engines": {
+    "node": "^20 || ^22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  }
+}

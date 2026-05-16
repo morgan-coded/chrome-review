@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Control: Minified No Source Map",
+  "version": "0.0.1",
+  "description": "Control fixture for regression coverage. A long minified-looking single-line service worker that declares storage + tabs + <all_urls> host_permissions, uses chrome.storage.local, chrome.tabs.query, and fetch with a literal URL. The file ships NO sourceMappingURL comment, so the parser classifies it as partiallyAnalyzedFiles[minified_no_source_map]. Both the permission-diff partial-analysis cap (declared_and_used HIGH -> MEDIUM) and the host-scope partial-analysis cap (overbroad_host_permission MEDIUM -> LOW) must fire.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "bg.js"
+  }
+}

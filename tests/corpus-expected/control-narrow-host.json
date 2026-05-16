@@ -1,0 +1,14 @@
+{
+  "id": "control-narrow-host",
+  "source": "control fixture, authored here",
+  "shape": "narrow host_permissions",
+  "path": "corpus/control-narrow-host",
+  "declaredPermissions": ["tabs"],
+  "declaredHostPermissions": ["https://api.example.com/*"],
+  "expectedUsedPermissions": ["tabs"],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [],
+  "knownAmbiguities": [],
+  "notes": "chrome.tabs.onUpdated is used in bg.js. tabs should be HIGH confidence used."
+}

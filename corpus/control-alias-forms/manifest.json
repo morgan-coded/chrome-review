@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Control: Alias Forms",
+  "version": "0.0.1",
+  "description": "Control fixture for every ApiUsageDerivation emission site in a single extension: direct, local_alias, destructure, cross_module, escape_scope. The escape_scope branch is exercised through four of the eight ApiUsageEscapeForm values end-to-end: function_scope, top_level_let, object_property_store, return_escape. The other four forms (top_level_var, block_scope, rebinding, assignment_binding) are covered by direct-probe unit tests rather than this fixture — four forms is enough to prove end-to-end integration.",
+  "permissions": [
+    "alarms",
+    "bookmarks",
+    "cookies",
+    "downloads",
+    "history",
+    "notifications",
+    "storage",
+    "tabs",
+    "runtime"
+  ],
+  "background": {
+    "service_worker": "bg.js",
+    "type": "module"
+  }
+}

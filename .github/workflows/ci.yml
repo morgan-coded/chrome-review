@@ -1,0 +1,58 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Avoid wasting CI on superseded PR pushes.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: install / build / typecheck / lint / format / test / scorecard / schema (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['20', '22']
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup Node ${{ matrix.node }}
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          # Caches ~/.npm keyed on the lockfile hash. node_modules is not
+          # cached; npm-ci on a warm npm cache beats cache restore.
+          cache: 'npm'
+
+      - name: Install (clean, lockfile-respecting)
+        run: npm ci
+
+      - name: Build (tsc -b workspace)
+        run: npm run build
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Test
+        run: npm run test:unit:core && npm run test:corpus:entries
+
+      # The breadth-forcing scorecard. Every Day-1 shape is covered by at
+      # least one real or real_partial PASS|USEFUL entry; deferred_shapes
+      # must stay empty unless a future pass makes an explicit audited call.
+      - name: Scorecard
+        run: npm run test:scorecard
+
+      - name: Schema validation
+        run: npm run test:schema

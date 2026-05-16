@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Control: Overbroad Host",
+  "version": "0.0.1",
+  "description": "Control fixture. host_permissions declares <all_urls> but content_scripts only match two specific hosts. activeTab + scripting are NOT declared, so there is no legitimate justification visible to the analyzer. This is the canonical overbroad-host case.",
+  "permissions": [],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["https://example.com/*", "https://example.org/*"],
+      "js": ["cs.js"]
+    }
+  ]
+}

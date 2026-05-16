@@ -1,0 +1,20 @@
+{
+  "id": "derived-real-reading-time-overbroad",
+  "kind": "derived_real",
+  "source": "https://github.com/GoogleChrome/chrome-extensions-samples/tree/c4393862e164d74d1b6112ced19f2a2bbe26506c/functional-samples/tutorial.reading-time",
+  "shape": "tutorial.reading-time with host_permissions: [\"<all_urls>\"] added — canonical overbreadth",
+  "path": "corpus/derived-real/reading-time-overbroad",
+  "declaredPermissions": [],
+  "declaredHostPermissions": ["<all_urls>"],
+  "expectedUsedPermissions": [],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [],
+  "expectedHostScopeFindings": [
+    { "kind": "overbroad_host_permission", "confidence": "MEDIUM" }
+  ],
+  "knownAmbiguities": [
+    "This is the canonical overbreadth pattern derived from an upstream sample. See DERIVED.md for the one-line diff. The analyzer should emit overbroad_host_permission MEDIUM based on content_scripts narrowness alone."
+  ],
+  "notes": "First real-shape positive overbreadth case in the corpus (as opposed to the synthetic control-overbroad-host fixture)."
+}

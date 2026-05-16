@@ -1,0 +1,16 @@
+{
+  "id": "control-content-script-heavy",
+  "source": "control fixture, authored here",
+  "shape": "content-script-heavy extension",
+  "path": "corpus/control-content-script-heavy",
+  "declaredPermissions": ["storage"],
+  "declaredHostPermissions": ["https://example.com/*", "https://example.org/*"],
+  "expectedUsedPermissions": ["storage"],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [],
+  "knownAmbiguities": [
+    "chrome.runtime.sendMessage is called but 'runtime' is not a required permission; the analyzer must not flag it as undeclared."
+  ],
+  "notes": "Two content scripts share a common module. Evidence of chrome.storage.local.get and chrome.storage.local.set should be found in common.js. chrome.runtime.sendMessage is free to use."
+}

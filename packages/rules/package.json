@@ -1,0 +1,35 @@
+{
+  "name": "@chrome-review/rules",
+  "version": "0.1.0",
+  "description": "Rules engine for chrome-review: permission-diff, remote-hosted-code detection, host-scope analysis, confidence tiering. Consumes @chrome-review/parser output.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/morgan-coded/Chrome-Review.git",
+    "directory": "packages/rules"
+  },
+  "homepage": "https://github.com/morgan-coded/Chrome-Review#readme",
+  "bugs": "https://github.com/morgan-coded/Chrome-Review/issues",
+  "keywords": ["chrome-extension", "mv3", "static-analysis", "rules"],
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist/**/*.js", "dist/**/*.d.ts", "LICENSE", "README.md"],
+  "engines": {
+    "node": "^20 || ^22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@chrome-review/types": "0.1.0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "control-broad-host",
+  "source": "control fixture, authored here",
+  "shape": "broad host_permissions <all_urls>",
+  "path": "corpus/control-broad-host",
+  "declaredPermissions": [],
+  "declaredHostPermissions": ["<all_urls>"],
+  "expectedUsedPermissions": [],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": ["html_remote_script_src"],
+  "knownAmbiguities": [
+    "Host-permission scope narrowing is not implemented in this build; the <all_urls> breadth will not be called out as over-broad."
+  ],
+  "notes": "Popup HTML loads a remote <script src=https://cdn.example.com/analytics.js>. That is the key finding to surface. Content script only logs."
+}

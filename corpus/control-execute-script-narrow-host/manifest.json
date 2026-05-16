@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Control: ExecuteScript Narrow Host Contribution",
+  "version": "0.0.1",
+  "description": "Control fixture for regression coverage. Declares <all_urls> host_permissions but the only executeScript site threads its tabId through chrome.tabs.query({url: 'https://example.com/*'}, cb) — the analyzer must detect that contribution and feed 'example.com' into host-scope observed scope.",
+  "permissions": ["scripting", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "bg.js"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "control-scripting-execute",
+  "source": "control fixture, authored here",
+  "shape": "chrome.scripting.executeScript",
+  "path": "corpus/control-scripting-execute",
+  "declaredPermissions": ["scripting", "activeTab"],
+  "declaredHostPermissions": [],
+  "expectedUsedPermissions": ["scripting", "activeTab"],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [],
+  "knownAmbiguities": [
+    "activeTab has no named chrome.* API; we expect it to be reported as MEDIUM 'declared_manifest_wired' because chrome.scripting.executeScript was detected."
+  ],
+  "notes": "scripting should be HIGH. activeTab should be MEDIUM manifest-wired."
+}

@@ -1,0 +1,415 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://chrome-review.dev/schemas/report-0.3.1.json",
+  "title": "chrome-review analyzer report",
+  "description": "Schema for the AnalyzerReport object emitted by `chrome-review --json`. Version 0.3.1 — UNSTABLE pre-1.0. side-panel support added `side_panel_html` to EntryPoint.kind as an additive enum widening (bumps 0.3.0 → 0.3.1). See packages/cli/README.md for the per-version changelog; earlier 0.3.0 changes are preserved there.",
+  "type": "object",
+  "required": ["schemaVersion", "parser", "rules"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "0.3.1" },
+    "parser": { "$ref": "#/definitions/ParserReport" },
+    "rules": { "$ref": "#/definitions/RuleResult" }
+  },
+  "definitions": {
+    "ConfidenceLevel": {
+      "type": "string",
+      "enum": ["HIGH", "MEDIUM", "LOW"]
+    },
+    "SourceLocation": {
+      "type": "object",
+      "required": ["file"],
+      "additionalProperties": false,
+      "properties": {
+        "file": { "type": "string" },
+        "line": { "type": "integer", "minimum": 1 },
+        "column": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "DeclaredString": {
+      "type": "object",
+      "required": ["value", "loc"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": "string" },
+        "loc": { "$ref": "#/definitions/SourceLocation" }
+      }
+    },
+    "DeclaredContentScript": {
+      "type": "object",
+      "required": ["matches", "js", "css", "loc"],
+      "additionalProperties": false,
+      "properties": {
+        "matches": { "type": "array", "items": { "type": "string" } },
+        "js": { "type": "array", "items": { "$ref": "#/definitions/DeclaredString" } },
+        "css": { "type": "array", "items": { "$ref": "#/definitions/DeclaredString" } },
+        "runAt": { "type": "string" },
+        "loc": { "$ref": "#/definitions/SourceLocation" }
+      }
+    },
+    "AnalysisNote": {
+      "type": "object",
+      "required": ["level", "message"],
+      "additionalProperties": false,
+      "properties": {
+        "level": { "type": "string", "enum": ["info", "warn", "error"] },
+        "message": { "type": "string" },
+        "loc": { "$ref": "#/definitions/SourceLocation" }
+      }
+    },
+    "ApiUsage": {
+      "type": "object",
+      "required": ["api", "namespace", "loc"],
+      "additionalProperties": false,
+      "properties": {
+        "api": { "type": "string" },
+        "namespace": { "type": "string" },
+        "loc": { "$ref": "#/definitions/SourceLocation" },
+        "snippet": { "type": "string" },
+        "derivedFrom": {
+          "description": "How this usage was detected. Drives confidence-tier propagation in permission-diff. Optional for back-compat; absent values are treated as 'direct'.",
+          "type": "string",
+          "enum": ["direct", "local_alias", "destructure", "cross_module", "escape_scope"]
+        },
+        "escapeForm": {
+          "description": "regression coverage: when derivedFrom='escape_scope', names the specific escape form detected at the binding site (narrative-only; every form maps to the same MEDIUM tier via escape_scope). Additive optional field; schemaVersion unchanged per 0.x UNSTABLE disclaimer.",
+          "type": "string",
+          "enum": [
+            "return_escape",
+            "top_level_let",
+            "top_level_var",
+            "function_scope",
+            "block_scope",
+            "rebinding",
+            "object_property_store",
+            "assignment_binding"
+          ]
+        }
+      }
+    },
+    "EntryPoint": {
+      "type": "object",
+      "required": ["kind", "file"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "background_service_worker",
+            "content_script",
+            "popup_html",
+            "options_html",
+            "side_panel_html",
+            "action_popup_script",
+            "web_accessible_script",
+            "imported_module",
+            "unknown"
+          ]
+        },
+        "file": { "type": "string" },
+        "declaredAt": { "$ref": "#/definitions/SourceLocation" },
+        "matches": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "UnresolvedReference": {
+      "type": "object",
+      "required": ["reason", "from"],
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "type": "string",
+          "enum": [
+            "dynamic_import_non_literal",
+            "unresolved_path",
+            "parse_error",
+            "unsupported_syntax",
+            "binary_or_minified",
+            "file_missing",
+            "dynamic_network_url_non_literal",
+            "bare_module_specifier_not_resolved"
+          ]
+        },
+        "from": { "$ref": "#/definitions/SourceLocation" },
+        "specifier": { "type": "string" },
+        "message": { "type": "string" }
+      }
+    },
+    "DnrRuleSetSummary": {
+      "type": "object",
+      "required": [
+        "path",
+        "declaredAt",
+        "status",
+        "ruleCount",
+        "urlFilters",
+        "regexFilterCount",
+        "requestDomains",
+        "initiatorDomains",
+        "actionTypes",
+        "resourceTypes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string" },
+        "declaredAt": { "$ref": "#/definitions/SourceLocation" },
+        "status": {
+          "type": "string",
+          "enum": ["parsed", "file_missing", "parse_error", "too_large", "not_an_array"]
+        },
+        "ruleCount": { "type": "integer", "minimum": 0 },
+        "urlFilters": { "type": "array", "items": { "type": "string" } },
+        "regexFilterCount": { "type": "integer", "minimum": 0 },
+        "requestDomains": { "type": "array", "items": { "type": "string" } },
+        "initiatorDomains": { "type": "array", "items": { "type": "string" } },
+        "actionTypes": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "resourceTypes": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "message": { "type": "string" }
+      }
+    },
+    "ManifestAnalysis": {
+      "type": "object",
+      "required": [
+        "manifestPath",
+        "raw",
+        "manifestVersion",
+        "permissions",
+        "optionalPermissions",
+        "hostPermissions",
+        "optionalHostPermissions",
+        "contentScripts",
+        "webAccessibleResources",
+        "declarativeNetRequestRuleResources",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "manifestPath": { "type": "string" },
+        "raw": {
+          "description": "Raw parsed manifest.json. Shape is whatever the manifest contains; intentionally unconstrained here.",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "manifestVersion": { "type": ["integer", "null"] },
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "permissions": { "type": "array", "items": { "$ref": "#/definitions/DeclaredString" } },
+        "optionalPermissions": { "type": "array", "items": { "$ref": "#/definitions/DeclaredString" } },
+        "hostPermissions": { "type": "array", "items": { "$ref": "#/definitions/DeclaredString" } },
+        "optionalHostPermissions": { "type": "array", "items": { "$ref": "#/definitions/DeclaredString" } },
+        "contentSecurityPolicy": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "object", "additionalProperties": { "type": "string" } }
+          ]
+        },
+        "backgroundServiceWorker": { "$ref": "#/definitions/DeclaredString" },
+        "contentScripts": { "type": "array", "items": { "$ref": "#/definitions/DeclaredContentScript" } },
+        "actionPopupHtml": { "$ref": "#/definitions/DeclaredString" },
+        "optionsHtml": { "$ref": "#/definitions/DeclaredString" },
+        "sidePanelHtml": { "$ref": "#/definitions/DeclaredString" },
+        "webAccessibleResources": { "type": "array", "items": { "$ref": "#/definitions/DeclaredString" } },
+        "declarativeNetRequestRuleResources": { "type": "array", "items": { "$ref": "#/definitions/DeclaredString" } },
+        "notes": { "type": "array", "items": { "$ref": "#/definitions/AnalysisNote" } }
+      }
+    },
+    "ExecuteScriptTargetResolved": {
+      "type": "object",
+      "required": ["resolved"],
+      "additionalProperties": false,
+      "properties": {
+        "resolved": { "type": "boolean", "enum": [true] },
+        "tabId": { "type": "integer" },
+        "frameIds": { "type": "array", "items": { "type": "integer" } },
+        "documentIds": { "type": "array", "items": { "type": "string" } },
+        "allFrames": { "type": "boolean" }
+      }
+    },
+    "ExecuteScriptTargetUnresolved": {
+      "type": "object",
+      "required": ["resolved", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "resolved": { "type": "boolean", "enum": [false] },
+        "reason": { "type": "string" }
+      }
+    },
+    "ExecuteScriptInjection": {
+      "type": "object",
+      "required": ["site", "origin", "target", "files", "func"],
+      "additionalProperties": false,
+      "properties": {
+        "site": { "$ref": "#/definitions/SourceLocation" },
+        "origin": { "type": "string", "enum": ["scripting", "tabs-legacy"] },
+        "target": {
+          "oneOf": [
+            { "$ref": "#/definitions/ExecuteScriptTargetResolved" },
+            { "$ref": "#/definitions/ExecuteScriptTargetUnresolved" }
+          ]
+        },
+        "files": {
+          "oneOf": [{ "type": "array", "items": { "type": "string" } }, { "type": "null" }]
+        },
+        "func": { "type": "boolean" },
+        "world": { "type": "string", "enum": ["MAIN", "ISOLATED"] },
+        "snippet": { "type": "string" },
+        "contributedHostPattern": { "type": "string" }
+      }
+    },
+    "NetworkUrlLiteral": {
+      "type": "object",
+      "required": ["loc", "mechanism"],
+      "additionalProperties": false,
+      "properties": {
+        "loc": { "$ref": "#/definitions/SourceLocation" },
+        "mechanism": {
+          "type": "string",
+          "enum": ["fetch", "xhr_open", "websocket", "eventsource", "send_beacon", "import_scripts"]
+        },
+        "url": { "type": "string" },
+        "urlPrefix": { "type": "string" }
+      }
+    },
+    "PartiallyAnalyzedFile": {
+      "type": "object",
+      "required": ["path", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string" },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "minified_no_source_map",
+            "source_map_missing",
+            "source_map_invalid",
+            "source_map_resolved"
+          ]
+        },
+        "sourceMapPath": { "type": "string" },
+        "resolvedSources": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "ParserReport": {
+      "type": "object",
+      "required": [
+        "extensionRoot",
+        "manifest",
+        "entryPoints",
+        "apiUsages",
+        "unresolved",
+        "scannedFiles",
+        "unparseableFiles",
+        "htmlFiles",
+        "dnrRuleSets",
+        "executeScriptInjections",
+        "networkUrlLiterals",
+        "partiallyAnalyzedFiles",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "extensionRoot": { "type": "string" },
+        "manifest": { "$ref": "#/definitions/ManifestAnalysis" },
+        "entryPoints": { "type": "array", "items": { "$ref": "#/definitions/EntryPoint" } },
+        "apiUsages": { "type": "array", "items": { "$ref": "#/definitions/ApiUsage" } },
+        "unresolved": { "type": "array", "items": { "$ref": "#/definitions/UnresolvedReference" } },
+        "scannedFiles": { "type": "array", "items": { "type": "string" } },
+        "unparseableFiles": { "type": "array", "items": { "type": "string" } },
+        "htmlFiles": { "type": "array", "items": { "type": "string" } },
+        "dnrRuleSets": { "type": "array", "items": { "$ref": "#/definitions/DnrRuleSetSummary" } },
+        "executeScriptInjections": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/ExecuteScriptInjection" }
+        },
+        "networkUrlLiterals": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/NetworkUrlLiteral" }
+        },
+        "partiallyAnalyzedFiles": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/PartiallyAnalyzedFile" }
+        },
+        "notes": { "type": "array", "items": { "$ref": "#/definitions/AnalysisNote" } }
+      }
+    },
+    "PermissionFinding": {
+      "type": "object",
+      "required": ["permission", "status", "confidence", "evidence", "note"],
+      "additionalProperties": false,
+      "properties": {
+        "permission": { "type": "string" },
+        "declaredAt": { "$ref": "#/definitions/SourceLocation" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "declared_and_used",
+            "declared_no_evidence",
+            "declared_manifest_wired",
+            "undeclared_but_used",
+            "declared_unknown_family"
+          ]
+        },
+        "confidence": { "$ref": "#/definitions/ConfidenceLevel" },
+        "evidence": { "type": "array", "items": { "$ref": "#/definitions/ApiUsage" } },
+        "note": { "type": "string" }
+      }
+    },
+    "RemoteCodeFinding": {
+      "type": "object",
+      "required": ["kind", "loc", "confidence", "explanation"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "html_remote_script_src",
+            "eval_call",
+            "function_constructor",
+            "dynamic_import_remote_url",
+            "dynamic_import_unresolved",
+            "fetch_into_eval_shape",
+            "remote_worker",
+            "setTimeout_string_eval",
+            "document_write_remote_script"
+          ]
+        },
+        "loc": { "$ref": "#/definitions/SourceLocation" },
+        "confidence": { "$ref": "#/definitions/ConfidenceLevel" },
+        "explanation": { "type": "string" },
+        "snippet": { "type": "string" }
+      }
+    },
+    "HostScopeFinding": {
+      "type": "object",
+      "required": ["kind", "confidence", "declaredPatterns", "observedPatterns", "explanation"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["overbroad_host_permission"]
+        },
+        "confidence": { "$ref": "#/definitions/ConfidenceLevel" },
+        "declaredPatterns": { "type": "array", "items": { "$ref": "#/definitions/DeclaredString" } },
+        "observedPatterns": { "type": "array", "items": { "type": "string" } },
+        "declaredAt": { "$ref": "#/definitions/SourceLocation" },
+        "explanation": { "type": "string" }
+      }
+    },
+    "RuleResult": {
+      "type": "object",
+      "required": ["permissionFindings", "remoteCodeFindings", "hostScopeFindings", "caveats"],
+      "additionalProperties": false,
+      "properties": {
+        "permissionFindings": { "type": "array", "items": { "$ref": "#/definitions/PermissionFinding" } },
+        "remoteCodeFindings": { "type": "array", "items": { "$ref": "#/definitions/RemoteCodeFinding" } },
+        "hostScopeFindings": { "type": "array", "items": { "$ref": "#/definitions/HostScopeFinding" } },
+        "caveats": { "type": "array", "items": { "$ref": "#/definitions/AnalysisNote" } }
+      }
+    }
+  }
+}

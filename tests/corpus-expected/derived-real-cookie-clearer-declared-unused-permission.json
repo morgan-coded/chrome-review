@@ -1,0 +1,18 @@
+{
+  "id": "derived-real-cookie-clearer-declared-unused-permission",
+  "kind": "derived_real",
+  "source": "https://github.com/GoogleChrome/chrome-extensions-samples/tree/c4393862e164d74d1b6112ced19f2a2bbe26506c/api-samples/cookies/cookie-clearer",
+  "shape": "cookie-clearer with one added declared permission ('bookmarks') that has no static evidence",
+  "path": "corpus/derived-real/cookie-clearer-declared-unused-permission",
+  "declaredPermissions": ["cookies", "bookmarks"],
+  "declaredHostPermissions": ["<all_urls>"],
+  "expectedUsedPermissions": ["cookies"],
+  "expectedUnusedPermissions": ["bookmarks"],
+  "expectedUndeclaredButUsed": [{ "permission": "tabs", "confidence": "MEDIUM" }],
+  "expectedRemoteCodeKinds": [],
+  "expectedHostScopeFindings": [],
+  "knownAmbiguities": [
+    "bookmarks is intentionally added as a one-line derived declaration. The expected LOW declared_no_evidence finding is not proof of true non-use; it only proves the analyzer found no chrome.bookmarks.* evidence in reachable static files."
+  ],
+  "notes": "Derived-real trust proof for honest declared-but-no-evidence wording on a real popup extension shape. It does not count toward the real declared_unused breadth gate."
+}

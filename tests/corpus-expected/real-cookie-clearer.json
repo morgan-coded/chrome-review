@@ -1,0 +1,20 @@
+{
+  "id": "real-cookie-clearer",
+  "kind": "real",
+  "source": "https://github.com/GoogleChrome/chrome-extensions-samples/tree/c4393862e164d74d1b6112ced19f2a2bbe26506c/api-samples/cookies/cookie-clearer",
+  "shape": "chrome.cookies + host_permissions <all_urls> + chrome.tabs.query without 'tabs' permission (real)",
+  "path": "corpus/real/cookie-clearer",
+  "declaredPermissions": ["cookies"],
+  "declaredHostPermissions": ["<all_urls>"],
+  "expectedUsedPermissions": ["cookies"],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [
+    { "permission": "tabs", "confidence": "MEDIUM" }
+  ],
+  "expectedRemoteCodeKinds": [],
+  "knownAmbiguities": [
+    "chrome.tabs.query is called without the 'tabs' permission. This is legal: basic tabs.query returns the tab, and tab.url is accessible because host_permissions=<all_urls>. The analyzer reports this as undeclared_but_used MEDIUM with a nuanced note — less certain than HIGH 'Chrome will reject', which would be wrong here.",
+    "Host-permission scope analysis is not yet implemented; <all_urls> overbreadth relative to the actual usage pattern is not flagged (the extension does act on arbitrary user-provided domains, so <all_urls> is arguably justified here)."
+  ],
+  "notes": "The value of including this entry is that it proves the analyzer does not falsely claim 'Chrome will reject' on a working real extension. chrome.cookies.getAll and chrome.cookies.remove are called in popup.js and should be HIGH evidence for the declared 'cookies' permission."
+}

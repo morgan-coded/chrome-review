@@ -1,0 +1,14 @@
+{
+  "id": "control-popup-only",
+  "source": "control fixture, authored here",
+  "shape": "simple popup-only extension",
+  "path": "corpus/control-popup-only",
+  "declaredPermissions": [],
+  "declaredHostPermissions": [],
+  "expectedUsedPermissions": [],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [],
+  "knownAmbiguities": [],
+  "notes": "Clean baseline: no permissions, no chrome.* usage, no remote code. The analyzer should produce an empty permissions section and an empty remote-code section."
+}

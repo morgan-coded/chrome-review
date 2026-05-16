@@ -1,0 +1,11 @@
+node_modules/
+packages/*/dist/
+packages/*/tsconfig.tsbuildinfo
+*.log
+.DS_Store
+.env
+.env.*
+coverage/
+
+# Local session notes are machine-specific and are not part of repo history.
+CC-Session-Logs/

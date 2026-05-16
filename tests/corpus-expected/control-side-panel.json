@@ -1,0 +1,26 @@
+{
+  "id": "control-side-panel",
+  "source": "control fixture, authored here",
+  "shape": "side_panel.default_path declares a side-panel HTML whose <script src> pulls in a script that calls chrome.tabs.query + chrome.sidePanel.open — exercises the CLI coverage workside_panel_html entry-point kind end-to-end",
+  "path": "corpus/control-side-panel",
+  "declaredPermissions": ["tabs", "sidePanel"],
+  "declaredHostPermissions": [],
+  "expectedUsedPermissions": ["tabs", "sidePanel"],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [],
+  "expectedHostScopeFindings": [],
+  "expectedPermissionTiers": {
+    "tabs": "HIGH",
+    "sidePanel": "MEDIUM"
+  },
+  "expectedApiUsages": [
+    { "api": "chrome.tabs.query", "derivedFrom": "direct" },
+    { "api": "chrome.sidePanel.open", "derivedFrom": "direct" }
+  ],
+  "knownAmbiguities": [
+    "CLI coverage work fixture. The manifest's side_panel.default_path points at sidepanel/index.html. The HTML walker descends into <script src=\"./script.js\"> and the existing AST walker picks up chrome.tabs.query + chrome.sidePanel.open. tabs is declared_and_used HIGH (direct chain, in-scope tabs family); sidePanel is declared_and_used MEDIUM via the initial analyzer coverage auto-name-match from the declared `sidePanel` permission to the chrome.sidePanel.* namespace (not a curated family, so the match is inferred — MEDIUM, not HIGH). The regression case machine assertions in tests/corpus/corpus.test.mjs pin both tiers and both derivations; a regression in side-panel parsing would flip one of them.",
+    "side_panel_html is a new EntryPointKind added in schema 0.3.1; this fixture is the corpus-level guard that the HTML walker descends into side-panel HTML and produces the same API-usage evidence as popup / options HTML."
+  ],
+  "notes": "Corpus-level validation that the CLI coverage workside-panel entry-point path is wired end-to-end. If the HTML walker stops descending into side-panel HTML, or the manifest parser stops surfacing side_panel.default_path, this fixture's expectedUsedPermissions and expectedApiUsages both flip."
+}

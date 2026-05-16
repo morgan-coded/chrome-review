@@ -1,0 +1,24 @@
+{
+  "id": "real-ubol",
+  "kind": "real_partial",
+  "source": "https://github.com/uBlockOrigin/uBOL-home/tree/8da62653d410e6560581eb85b49fc63d892de52f/chromium",
+  "shape": "uBlock Origin Lite real_partial: real MV3 manifest, 47 non-minified JS files, 3 vendored rule resources (one ~3k rules), 53 intentionally-missing rule resources",
+  "path": "corpus/real/ubol",
+  "declaredPermissions": ["activeTab", "declarativeNetRequest", "scripting", "storage"],
+  "declaredHostPermissions": ["<all_urls>"],
+  "expectedUsedPermissions": ["activeTab", "declarativeNetRequest", "scripting", "storage"],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [
+    { "permission": "tabs", "confidence": "MEDIUM" }
+  ],
+  "expectedRemoteCodeKinds": [],
+  "expectedHostScopeFindings": [],
+  "knownAmbiguities": [
+    "uBOL uses browser.* (webextension compat shim) rather than chrome.*; the AST walker correctly handles both.",
+    "'tabs' is reported as undeclared-but-used MEDIUM with the nuanced note because host_permissions=<all_urls> plausibly covers tab.url access without the 'tabs' permission. In reality uBOL reads tab.url; the MEDIUM tier is the honest call.",
+    "Host-scope analysis correctly stays silent: 53/56 DNR rule resources are absent in this real_partial vendor, so we emit a caveat explaining 3/56 parsed successfully — we cannot claim overbreadth without seeing the real scope.",
+    "manifest.json references popup.html and dashboard.html which are intentionally not vendored (real_partial); they appear in the Uncertainties section as file_missing. This is expected behavior for this corpus entry.",
+    "Namespaces 'commands', 'permissions', and 'windows' are used but outside the analyzer's initial curated set; they appear only in the outside-set caveat."
+  ],
+  "notes": "Real production MV3 extension (subset). Exercises: real manifest with 55+ rule_resources, ~730KB of real non-minified JS across 47 files, one medium-sized production DNR rule file (urlhaus-full ~3k rules), graceful degradation when most rule_resources are absent, and the MEDIUM activeTab/scripting manifest-wired path on real code. This entry surfaced the leading-slash manifest-path bug fixed during cleanup."
+}

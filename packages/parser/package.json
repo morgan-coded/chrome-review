@@ -1,0 +1,39 @@
+{
+  "name": "@chrome-review/parser",
+  "version": "0.1.0",
+  "description": "Static parser for MV3 Chrome extensions. Manifest + entry-point resolution + AST-based chrome.* API-usage extraction. Part of chrome-review.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/morgan-coded/Chrome-Review.git",
+    "directory": "packages/parser"
+  },
+  "homepage": "https://github.com/morgan-coded/Chrome-Review#readme",
+  "bugs": "https://github.com/morgan-coded/Chrome-Review/issues",
+  "keywords": ["chrome-extension", "mv3", "static-analysis", "ast", "babel"],
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist/**/*.js", "dist/**/*.d.ts", "LICENSE", "README.md"],
+  "engines": {
+    "node": "^20 || ^22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.24.0",
+    "@babel/traverse": "^7.24.0",
+    "@babel/types": "^7.24.0",
+    "@chrome-review/types": "0.1.0",
+    "@jridgewell/trace-mapping": "^0.3.25"
+  }
+}

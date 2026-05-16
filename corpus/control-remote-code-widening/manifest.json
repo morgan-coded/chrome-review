@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Control: Remote-Code Widening",
+  "version": "0.0.1",
+  "description": "Synthetic fixture exercising the remote-code coverage shapes end-to-end.",
+  "background": {
+    "service_worker": "bg.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "control-minified-no-map",
+  "source": "control fixture, authored here",
+  "shape": "single-file minified service worker with NO sourceMappingURL; storage + tabs declared + used, <all_urls> host_permissions + one observed fetch host — exercises both the permission-diff and host-scope partial-analysis MEDIUM caps end-to-end",
+  "path": "corpus/control-minified-no-map",
+  "declaredPermissions": ["storage", "tabs"],
+  "declaredHostPermissions": ["<all_urls>"],
+  "expectedUsedPermissions": ["storage", "tabs"],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [],
+  "expectedHostScopeFindings": [{ "kind": "overbroad_host_permission", "confidence": "LOW" }],
+  "expectedPartiallyAnalyzedFiles": [{ "path": "bg.js", "reason": "minified_no_source_map" }],
+  "expectedPermissionTiers": {
+    "storage": "MEDIUM",
+    "tabs": "MEDIUM"
+  },
+  "expectedApiUsages": [
+    { "api": "chrome.storage.local.get", "derivedFrom": "direct" },
+    { "api": "chrome.tabs.query", "derivedFrom": "direct" }
+  ],
+  "knownAmbiguities": [
+    "regression coverage: bg.js is a long minified-looking single line with NO sourceMappingURL comment. The parser classifies it as partiallyAnalyzedFiles[{path: 'bg.js', reason: 'minified_no_source_map'}], walks it under errorRecovery, and emits direct chrome.storage.local.get / chrome.tabs.query usages plus a fetch literal for https://api.example.com/v1/things. The regression case corpus runner machine-asserts expectedPartiallyAnalyzedFiles and expectedPermissionTiers / expectedApiUsages above; a silent drop of the partial flag or the MEDIUM cap would fail this fixture.",
+    "Permission-diff partial-analysis cap: storage + tabs are each declared_and_used MEDIUM (HIGH pre-cap from direct chain evidence; capped to MEDIUM because bg.js is partially-analyzed with non-source_map_resolved reason). The rationale cites bg.js / minified_no_source_map and points at the source-map fix path.",
+    "Host-scope partial-analysis cap: <all_urls> + 1 observed host (api.example.com from the fetch literal) scores strictly_broader_declared -> MEDIUM pre-cap. The host-scope cap in packages/rules/src/host-scope.ts pushes MEDIUM -> LOW. expectedHostScopeFindings above machine-asserts the LOW tier; the expectedPartiallyAnalyzedFiles assertion machine-asserts the cap's input."
+  ],
+  "notes": "Promoting this fixture from narrative-only to machine-enforced. Previously the expected file described the two caps but the corpus runner never asserted partiallyAnalyzedFiles or permission-diff confidence. With expectedPartiallyAnalyzedFiles, expectedPermissionTiers, and expectedApiUsages all populated above, any regression in the parser's partial-file classification or in either rule's cap firing flips the scoring. derived-real-libraries-xhr-in-sw-minified exercises the cap-skipped (source_map_resolved) path for comparison; this fixture exercises the cap-applied path."
+}

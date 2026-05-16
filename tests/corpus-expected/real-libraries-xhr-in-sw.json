@@ -1,0 +1,20 @@
+{
+  "id": "real-libraries-xhr-in-sw",
+  "kind": "real",
+  "source": "https://github.com/GoogleChrome/chrome-extensions-samples/tree/c4393862e164d74d1b6112ced19f2a2bbe26506c/functional-samples/libraries-xhr-in-sw",
+  "shape": "<all_urls> + no content_scripts + Rollup-built service worker + chrome.sidePanel usage (real, bundled)",
+  "path": "corpus/real/libraries-xhr-in-sw",
+  "declaredPermissions": ["activeTab", "sidePanel"],
+  "declaredHostPermissions": ["<all_urls>"],
+  "expectedUsedPermissions": ["sidePanel"],
+  "expectedUnusedPermissions": ["activeTab"],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [],
+  "expectedHostScopeFindings": [],
+  "knownAmbiguities": [
+    "activeTab is declared but no chrome.scripting.*/chrome.tabs.* is called in the built bundle — the extension uses chrome.action.onClicked + chrome.sidePanel.open instead. activeTab appears to be a dead declaration here; LOW declared_no_evidence is the correct call. That expectation stays in place, but this entry no longer counts as declared_unused breadth coverage in corpus/catalog.json; the corpus still owes a purpose-built real fixture for that shape.",
+    "sidePanel is a Chrome permission/namespace pair outside the analyzer's initial curated set. Usage is auto-matched by name (chrome.sidePanel.* usage ↔ 'sidePanel' permission) and reported at MEDIUM, since the match is an inference rather than a curated mapping.",
+    "Broad host_permissions (<all_urls>) with no content_scripts hits the caveat path — the analyzer correctly does not emit an overbroad_host_permission finding, because background/fetch scope can't be inferred statically."
+  ],
+  "notes": "Real Rollup-bundled MV3 extension (non-minified bundle, ~218 lines). Exercises (a) the auto-match fix for declared permissions with same-named namespace, (b) the caveat path for broad scope without content_scripts, and (c) successful parsing of a real bundled service worker."
+}

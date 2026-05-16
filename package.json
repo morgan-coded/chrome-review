@@ -1,0 +1,51 @@
+{
+  "name": "chrome-review-workspace",
+  "version": "0.0.1",
+  "private": true,
+  "description": "chrome-review: pre-submission auditor for Chrome Web Store extensions (workspace root)",
+  "workspaces": [
+    "packages/types",
+    "packages/parser",
+    "packages/rules",
+    "packages/cli"
+  ],
+  "scripts": {
+    "build": "tsc -b packages/types packages/parser packages/rules packages/cli",
+    "typecheck": "tsc -b --pretty false --noEmit packages/types packages/parser packages/rules packages/cli",
+    "clean": "rm -rf packages/*/dist packages/*/tsconfig.tsbuildinfo",
+    "test": "node --test --test-reporter=spec tests/unit/*.test.mjs tests/corpus/*.test.mjs tests/integration/*.test.mjs",
+    "test:unit": "node --test --test-reporter=spec tests/unit/*.test.mjs",
+    "test:unit:core": "node --test --test-reporter=spec --test-name-pattern='^(?!json-schema:)' tests/unit/*.test.mjs",
+    "test:corpus": "node --test --test-reporter=spec tests/corpus/*.test.mjs",
+    "test:corpus:entries": "node --test --test-reporter=spec --test-name-pattern='^corpus:' tests/corpus/*.test.mjs",
+    "test:scorecard": "node --test --test-reporter=spec --test-name-pattern='^corpus scorecard:' tests/corpus/*.test.mjs",
+    "test:schema": "node --test --test-reporter=spec tests/unit/json-schema.test.mjs",
+    "test:integration": "node --test --test-reporter=spec tests/integration/*.test.mjs",
+    "lint": "eslint 'packages/*/src/**/*.ts'",
+    "format:check": "prettier --check 'packages/*/src/**/*.ts' 'tests/**/*.mjs' '*.md' 'packages/*/README.md'",
+    "format": "prettier --write 'packages/*/src/**/*.ts' 'tests/**/*.mjs' '*.md' 'packages/*/README.md'",
+    "cli": "node packages/cli/dist/index.js"
+  },
+  "devDependencies": {
+    "@jridgewell/gen-mapping": "^0.3.5",
+    "@types/babel__traverse": "^7.20.5",
+    "@types/node": "^20.11.0",
+    "@types/tar": "^6.1.13",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "ajv": "^8.12.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.3.0",
+    "terser": "^5.31.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.24.0",
+    "@babel/traverse": "^7.24.0",
+    "@babel/types": "^7.24.0",
+    "@jridgewell/trace-mapping": "^0.3.25"
+  },
+  "engines": {
+    "node": "^20 || ^22"
+  }
+}

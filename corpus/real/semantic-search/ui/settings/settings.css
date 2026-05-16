@@ -1,0 +1,73 @@
+body {
+  font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+  margin: 0;
+  padding: 16px;
+  color: #111827;
+  background: #f9fafb;
+}
+
+.wrap { max-width: 780px; margin: 0 auto; }
+
+h1 { font-size: 20px; margin: 0 0 12px 0; }
+
+.card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 10px 0;
+}
+
+h2 { font-size: 14px; margin: 0 0 10px 0; }
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.lbl { font-size: 12px; color: #374151; margin-bottom: 4px; }
+
+input[type="number"] {
+  width: 100%;
+  padding: 7px 8px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  box-sizing: border-box;
+}
+
+.hint { font-size: 12px; color: #6b7280; margin: 6px 0 0 0; }
+
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: #111827;
+  color: white;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+#status { font-size: 12px; color: #374151; }
+
+@media (max-width: 720px) {
+  .grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Control: Bundled",
+  "version": "0.0.1",
+  "description": "Control fixture. A background script that is a single long minified line, simulating a framework bundle. The analyzer should report partial coverage honestly.",
+  "permissions": ["storage", "tabs"],
+  "background": {
+    "service_worker": "bundle.js"
+  }
+}

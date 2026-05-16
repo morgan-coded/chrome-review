@@ -1,0 +1,19 @@
+{
+  "id": "control-overbroad-host",
+  "source": "control fixture, authored here",
+  "shape": "declared <all_urls> host_permissions with narrow content_scripts.matches",
+  "path": "corpus/control-overbroad-host",
+  "declaredPermissions": [],
+  "declaredHostPermissions": ["<all_urls>"],
+  "expectedUsedPermissions": [],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [],
+  "expectedHostScopeFindings": [
+    { "kind": "overbroad_host_permission", "confidence": "MEDIUM" }
+  ],
+  "knownAmbiguities": [
+    "Rule does not yet inspect fetch/XHR URL literals or declarativeNetRequest rule resources; an extension that legitimately needs broad scope for those reasons would still be flagged MEDIUM in this shape."
+  ],
+  "notes": "Canonical overbroad case. activeTab/scripting are NOT declared, so the rule emits MEDIUM (not LOW)."
+}

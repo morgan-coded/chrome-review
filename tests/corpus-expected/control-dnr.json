@@ -1,0 +1,14 @@
+{
+  "id": "control-dnr",
+  "source": "control fixture, authored here",
+  "shape": "declarativeNetRequest",
+  "path": "corpus/control-dnr",
+  "declaredPermissions": ["declarativeNetRequest"],
+  "declaredHostPermissions": ["https://example.com/*"],
+  "expectedUsedPermissions": ["declarativeNetRequest"],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [],
+  "knownAmbiguities": [],
+  "notes": "chrome.declarativeNetRequest.updateDynamicRules is called in bg.js. Should be HIGH."
+}

@@ -1,0 +1,241 @@
+{
+  "$comment": "Corpus catalog. Each entry maps an id -> extension root. Shape coverage — not raw realness count — is the gate enforced by tests/corpus/corpus.test.mjs (see CORPUS.md). The `shapes` field on each entry feeds that gate. Valid shape tokens: popup_only, content_script_heavy, service_worker_heavy, framework_bundled, broad_hosts, narrow_hosts, storage_heavy, declarative_net_request, scripting_execute, declared_unused. control_fixture and derived_real shapes do NOT count toward the breadth gate; only real and real_partial do. The optional `deferred_shapes` array lists Day-1 shapes that cannot be sourced honestly under documented constraints, with a documented reason and forward plan. Deferred shapes are excluded from the required-coverage check but printed prominently in the scorecard so they cannot rot silently.",
+  "deferred_shapes": [],
+  "entries": [
+    {
+      "id": "control-popup-only",
+      "shape": "simple popup-only extension",
+      "shapes": ["popup_only"],
+      "path": "corpus/control-popup-only",
+      "kind": "control_fixture"
+    },
+    {
+      "id": "control-content-script-heavy",
+      "shape": "content-script-heavy extension",
+      "shapes": ["content_script_heavy", "narrow_hosts"],
+      "path": "corpus/control-content-script-heavy",
+      "kind": "control_fixture"
+    },
+    {
+      "id": "control-service-worker",
+      "shape": "background service worker extension",
+      "shapes": ["service_worker_heavy"],
+      "path": "corpus/control-service-worker",
+      "kind": "control_fixture"
+    },
+    {
+      "id": "control-bundled",
+      "shape": "framework-bundled extension (simulated)",
+      "shapes": ["framework_bundled"],
+      "path": "corpus/control-bundled",
+      "kind": "control_fixture"
+    },
+    {
+      "id": "control-broad-host",
+      "shape": "broad host_permissions <all_urls>",
+      "shapes": ["broad_hosts"],
+      "path": "corpus/control-broad-host",
+      "kind": "control_fixture"
+    },
+    {
+      "id": "control-narrow-host",
+      "shape": "narrow host_permissions",
+      "shapes": ["narrow_hosts"],
+      "path": "corpus/control-narrow-host",
+      "kind": "control_fixture"
+    },
+    {
+      "id": "control-storage-heavy",
+      "shape": "chrome.storage.* heavy",
+      "shapes": ["storage_heavy", "popup_only"],
+      "path": "corpus/control-storage-heavy",
+      "kind": "control_fixture"
+    },
+    {
+      "id": "control-dnr",
+      "shape": "declarativeNetRequest",
+      "shapes": ["declarative_net_request"],
+      "path": "corpus/control-dnr",
+      "kind": "control_fixture"
+    },
+    {
+      "id": "control-scripting-execute",
+      "shape": "chrome.scripting.executeScript",
+      "shapes": ["scripting_execute"],
+      "path": "corpus/control-scripting-execute",
+      "kind": "control_fixture"
+    },
+    {
+      "id": "control-declared-unused",
+      "shape": "declared but apparently unused permission",
+      "shapes": ["declared_unused", "popup_only"],
+      "path": "corpus/control-declared-unused",
+      "kind": "control_fixture"
+    },
+    {
+      "id": "control-overbroad-host",
+      "shape": "declared <all_urls> host_permissions with narrow content_scripts.matches",
+      "shapes": ["broad_hosts", "content_script_heavy"],
+      "path": "corpus/control-overbroad-host",
+      "kind": "control_fixture"
+    },
+    {
+      "id": "control-dnr-narrow-host",
+      "shape": "declared <all_urls> + DNR rules all anchored to specific hosts, no content_scripts",
+      "shapes": ["broad_hosts", "declarative_net_request"],
+      "path": "corpus/control-dnr-narrow-host",
+      "kind": "control_fixture"
+    },
+    {
+      "id": "control-fetch-eval",
+      "shape": "fetch routed into eval / Function via two static shapes",
+      "shapes": [],
+      "path": "corpus/control-fetch-eval",
+      "kind": "control_fixture"
+    },
+    {
+      "id": "control-remote-code-widening",
+      "shape": "synthetic exerciser of the remote-code coverage shapes (nested fetch→eval, Worker+Blob, setTimeout/setInterval string, document.write remote script, template-literal remote import, importScripts remote)",
+      "shapes": [],
+      "path": "corpus/control-remote-code-widening",
+      "kind": "control_fixture"
+    },
+    {
+      "id": "control-minified-no-map",
+      "shape": "regression coverage: single-file minified SW with NO sourceMappingURL; exercises both the permission-diff partial-analysis cap (declared_and_used HIGH→MEDIUM) and the new host-scope partial-analysis cap (overbroad_host_permission MEDIUM→LOW) end-to-end",
+      "shapes": [],
+      "path": "corpus/control-minified-no-map",
+      "kind": "control_fixture"
+    },
+    {
+      "id": "control-execute-script-narrow-host",
+      "shape": "regression coverage: broad <all_urls> + scripting.executeScript whose tabId is threaded from chrome.tabs.query({url: 'https://example.com/*'}, cb) — exercises the executeScript-derived observed-scope contribution end-to-end",
+      "shapes": [],
+      "path": "corpus/control-execute-script-narrow-host",
+      "kind": "control_fixture"
+    },
+    {
+      "id": "control-alias-forms",
+      "shape": "regression coverage: every ApiUsageDerivation (direct, local_alias, destructure, cross_module, escape_scope via function-scope / rebinding / object-property store) emitted at least once, each mapped 1:1 to a distinct declared permission",
+      "shapes": [],
+      "path": "corpus/control-alias-forms",
+      "kind": "control_fixture"
+    },
+    {
+      "id": "control-side-panel",
+      "shape": "side-panel support: side_panel.default_path declares a side-panel HTML whose <script src> pulls in a script that calls chrome.tabs.query + chrome.sidePanel.open — exercises the side_panel_html entry-point kind end-to-end",
+      "shapes": [],
+      "path": "corpus/control-side-panel",
+      "kind": "control_fixture"
+    },
+    {
+      "id": "real-focus-mode",
+      "shape": "action + scripting.insertCSS/removeCSS on activeTab (real)",
+      "shapes": ["scripting_execute", "service_worker_heavy"],
+      "path": "corpus/real/focus-mode",
+      "kind": "real",
+      "source": "https://github.com/GoogleChrome/chrome-extensions-samples/tree/c4393862e164d74d1b6112ced19f2a2bbe26506c/functional-samples/tutorial.focus-mode",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "real-reading-time",
+      "shape": "single content script targeting two narrow developer.chrome.com paths; no chrome.* API surface (real)",
+      "shapes": ["content_script_heavy", "narrow_hosts"],
+      "path": "corpus/real/reading-time",
+      "kind": "real",
+      "source": "https://github.com/GoogleChrome/chrome-extensions-samples/tree/c4393862e164d74d1b6112ced19f2a2bbe26506c/functional-samples/tutorial.reading-time",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "real-cookie-clearer",
+      "shape": "chrome.cookies + <all_urls> host_permissions + chrome.tabs.query without tabs permission (real)",
+      "shapes": ["broad_hosts", "popup_only"],
+      "path": "corpus/real/cookie-clearer",
+      "kind": "real",
+      "source": "https://github.com/GoogleChrome/chrome-extensions-samples/tree/c4393862e164d74d1b6112ced19f2a2bbe26506c/api-samples/cookies/cookie-clearer",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "real-libraries-xhr-in-sw",
+      "shape": "<all_urls> + no content_scripts + Rollup-built service worker + chrome.sidePanel (real)",
+      "shapes": ["broad_hosts", "service_worker_heavy", "framework_bundled"],
+      "path": "corpus/real/libraries-xhr-in-sw",
+      "kind": "real",
+      "source": "https://github.com/GoogleChrome/chrome-extensions-samples/tree/c4393862e164d74d1b6112ced19f2a2bbe26506c/functional-samples/libraries-xhr-in-sw",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "real-semantic-search",
+      "shape": "Semantic Finder MV3 extension with activeTab/scripting declared but no static evidence, storage/offscreen/tabs usage, <all_urls> content script, and wasm-unsafe-eval CSP (real)",
+      "shapes": ["declared_unused", "broad_hosts", "content_script_heavy", "service_worker_heavy", "storage_heavy", "popup_only"],
+      "path": "corpus/real/semantic-search",
+      "kind": "real",
+      "source": "https://github.com/atMiaobo/SemanticSearch/tree/5da115e3b6327905c25a6365bc99c436c9c63537",
+      "license": "MIT"
+    },
+    {
+      "id": "real-catifier",
+      "shape": "<all_urls> + declarativeNetRequest + no scripts at all (pure DNR rules) (real)",
+      "shapes": ["broad_hosts", "declarative_net_request"],
+      "path": "corpus/real/catifier",
+      "kind": "real",
+      "source": "https://github.com/GoogleChrome/chrome-extensions-samples/tree/c4393862e164d74d1b6112ced19f2a2bbe26506c/functional-samples/sample.catifier",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "real-ubol",
+      "shape": "uBlock Origin Lite (real_partial): real MV3 manifest with 55 DNR rule_resources, 47 non-minified JS files, one medium-sized real ruleset (urlhaus-full, ~3k rules); also chrome.storage-heavy via the browser.storage.local/session compat shim in js/ext.js",
+      "shapes": [
+        "service_worker_heavy",
+        "declarative_net_request",
+        "framework_bundled",
+        "broad_hosts",
+        "storage_heavy"
+      ],
+      "path": "corpus/real/ubol",
+      "kind": "real_partial",
+      "source": "https://github.com/uBlockOrigin/uBOL-home/tree/8da62653d410e6560581eb85b49fc63d892de52f/chromium",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "derived-real-reading-time-overbroad",
+      "shape": "Google tutorial.reading-time sample with one-line <all_urls> host_permissions added — canonical overbreadth positive case",
+      "shapes": ["broad_hosts", "content_script_heavy"],
+      "path": "corpus/derived-real/reading-time-overbroad",
+      "kind": "derived_real",
+      "source": "https://github.com/GoogleChrome/chrome-extensions-samples/tree/c4393862e164d74d1b6112ced19f2a2bbe26506c/functional-samples/tutorial.reading-time",
+      "license": "Apache-2.0",
+      "derivation": "host_permissions: [\"<all_urls>\"] added to manifest.json; all other files verbatim"
+    },
+    {
+      "id": "derived-real-libraries-xhr-in-sw-minified",
+      "shape": "libraries-xhr-in-sw with dist/background.js minified by terser AND a valid sibling source map; exercises source-map remapping source-map remapping end-to-end on a real upstream extension",
+      "shapes": ["framework_bundled", "broad_hosts", "service_worker_heavy"],
+      "path": "corpus/derived-real/libraries-xhr-in-sw-minified",
+      "kind": "derived_real",
+      "source": "https://github.com/GoogleChrome/chrome-extensions-samples/tree/c4393862e164d74d1b6112ced19f2a2bbe26506c/functional-samples/libraries-xhr-in-sw",
+      "license": "Apache-2.0",
+      "derivation": "dist/background.js replaced with terser-minified output + sibling dist/background.js.map; dist/background.original.js added so the source-map resolver can find sources on disk; everything else verbatim. See DERIVED.md for the exact terser invocation; reproduced via scripts/build-derived-bundled-fixture.mjs."
+    },
+    {
+      "id": "derived-real-cookie-clearer-remote-script-src",
+      "shape": "cookie-clearer popup.html with one added <script src=\"https://cdn.jsdelivr.net/...jquery.min.js\"> line — first corpus entry exercising the html_remote_script_src HIGH detector against a real upstream popup-HTML structure rather than a synthetic control fixture",
+      "shapes": ["popup_only", "broad_hosts"],
+      "path": "corpus/derived-real/cookie-clearer-remote-script-src",
+      "kind": "derived_real",
+      "source": "https://github.com/GoogleChrome/chrome-extensions-samples/tree/c4393862e164d74d1b6112ced19f2a2bbe26506c/api-samples/cookies/cookie-clearer",
+      "license": "Apache-2.0",
+      "derivation": "popup.html: one <script src=\"https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js\"></script> line added inside <head>, immediately before the verbatim local <script src=\"popup.js\" type=\"module\"></script>. manifest.json, popup.js, and the rest of popup.html are byte-for-byte identical to corpus/real/cookie-clearer/. See DERIVED.md for the exact diff."
+    },
+    {
+      "id": "derived-real-cookie-clearer-declared-unused-permission",
+      "shape": "cookie-clearer manifest.json with one added declared permission (\"bookmarks\") that has no static chrome.bookmarks.* evidence — exercises declared_no_evidence LOW wording against a real popup extension shape",
+      "shapes": ["popup_only", "broad_hosts", "declared_unused"],
+      "path": "corpus/derived-real/cookie-clearer-declared-unused-permission",
+      "kind": "derived_real",
+      "source": "https://github.com/GoogleChrome/chrome-extensions-samples/tree/c4393862e164d74d1b6112ced19f2a2bbe26506c/api-samples/cookies/cookie-clearer",
+      "license": "Apache-2.0",
+      "derivation": "manifest.json: one permission string (\"bookmarks\") added to the existing permissions array; popup.html, popup.js, README.md, and LICENSE are verbatim copies from upstream. See DERIVED.md for the exact diff."
+    }
+  ]
+}

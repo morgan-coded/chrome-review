@@ -1,0 +1,19 @@
+{
+  "id": "real-reading-time",
+  "kind": "real",
+  "source": "https://github.com/GoogleChrome/chrome-extensions-samples/tree/c4393862e164d74d1b6112ced19f2a2bbe26506c/functional-samples/tutorial.reading-time",
+  "shape": "single content script targeting two narrow developer.chrome.com paths; no chrome.* API surface (real)",
+  "path": "corpus/real/reading-time",
+  "declaredPermissions": [],
+  "declaredHostPermissions": [],
+  "expectedUsedPermissions": [],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [],
+  "expectedHostScopeFindings": [],
+  "knownAmbiguities": [
+    "scripts/content.js performs only DOM operations (querySelector, MutationObserver, insertAdjacentElement) — no chrome.* / browser.* calls. The permission diff should produce no findings (no declared permissions to match against).",
+    "content_scripts.matches lists exactly two narrow paths: https://developer.chrome.com/docs/extensions/* and https://developer.chrome.com/docs/webstore/*. host_permissions is empty. The host-scope rule has nothing broad to flag and no observable scope to compare against — silent."
+  ],
+  "notes": "Real entry covering the content_script_heavy + narrow_hosts shapes. Verbatim copy of upstream functional-samples/tutorial.reading-time. The derived-real-reading-time-overbroad entry is the same source with one host_permissions line added — diffing the two reports shows the analyzer's value on a real extension where one bad manifest line creates a HIGH/MEDIUM finding."
+}

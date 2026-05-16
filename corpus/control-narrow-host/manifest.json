@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Control: Narrow Host",
+  "version": "0.0.1",
+  "description": "Control fixture. Narrow host_permissions, tabs declared and lightly used.",
+  "permissions": ["tabs"],
+  "host_permissions": ["https://api.example.com/*"],
+  "background": {
+    "service_worker": "bg.js"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "semantic-search-extension-warm-llm",
+  "private": true,
+  "dependencies": {
+    "@mlc-ai/web-llm": "0.2.42",
+    "@xenova/transformers": "2.17.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  },
+  "scripts": {
+    "build": "npm run build:webllm && npm run build:transformers",
+    "build:webllm": "esbuild src/entries/offscreen.entry.js --bundle --format=esm --platform=browser --outfile=vendor/web-llm.bundle.js",
+    "build:transformers": "esbuild src/entries/transformers.entry.js --bundle --format=esm --platform=browser --outfile=vendor/transformers.bundle.js"
+  }
+}

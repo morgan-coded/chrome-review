@@ -1,0 +1,14 @@
+{
+  "id": "control-storage-heavy",
+  "source": "control fixture, authored here",
+  "shape": "chrome.storage.* heavy",
+  "path": "corpus/control-storage-heavy",
+  "declaredPermissions": ["storage"],
+  "declaredHostPermissions": [],
+  "expectedUsedPermissions": ["storage"],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [],
+  "knownAmbiguities": [],
+  "notes": "Many chrome.storage.local.* call sites plus chrome.storage.onChanged. Should be HIGH with multiple evidence lines."
+}

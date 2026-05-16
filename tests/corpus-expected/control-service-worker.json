@@ -1,0 +1,14 @@
+{
+  "id": "control-service-worker",
+  "source": "control fixture, authored here",
+  "shape": "background service worker extension",
+  "path": "corpus/control-service-worker",
+  "declaredPermissions": ["tabs", "alarms"],
+  "declaredHostPermissions": [],
+  "expectedUsedPermissions": ["tabs", "alarms"],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [],
+  "knownAmbiguities": [],
+  "notes": "background.js uses chrome.alarms.create, chrome.alarms.onAlarm, chrome.tabs.query, chrome.runtime.*. Both declared permissions should be HIGH confidence."
+}

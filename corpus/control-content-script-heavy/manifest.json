@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Control: Content Script Heavy",
+  "version": "0.0.1",
+  "description": "Control fixture. Multiple content scripts, storage used from content scripts.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://example.com/*", "https://example.org/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://example.com/*"],
+      "js": ["cs-example-com.js", "common.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://example.org/*"],
+      "js": ["cs-example-org.js", "common.js"],
+      "run_at": "document_end"
+    }
+  ]
+}

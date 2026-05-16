@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Control: Side Panel",
+  "version": "0.0.1",
+  "description": "Control fixture for CLI coverage work. Declares side_panel.default_path pointing at sidepanel/index.html; the HTML pulls in a script that calls chrome.tabs.query and chrome.sidePanel.open. Exercises the new side_panel_html entry-point kind end-to-end.",
+  "permissions": ["tabs", "sidePanel"],
+  "side_panel": {
+    "default_path": "sidepanel/index.html"
+  }
+}

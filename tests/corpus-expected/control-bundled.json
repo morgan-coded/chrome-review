@@ -1,0 +1,17 @@
+{
+  "id": "control-bundled",
+  "source": "control fixture, authored here",
+  "shape": "framework-bundled extension (simulated)",
+  "path": "corpus/control-bundled",
+  "declaredPermissions": ["storage", "tabs"],
+  "declaredHostPermissions": [],
+  "expectedUsedPermissions": ["storage", "tabs"],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [],
+  "knownAmbiguities": [
+    "regression coverage changed analyzer behavior on minified files. before source-map remapping the parser skipped bundle.js entirely; both declared permissions surfaced as LOW declared_no_evidence with an unparseable-file caveat. after source-map remapping the parser walks the minified source (errorRecovery), finds the chrome.storage.local.get and chrome.tabs.query calls, and reports them as declared_and_used. Because bundle.js is in partiallyAnalyzedFiles with reason minified_no_source_map, the rules engine caps the tier at MEDIUM with a rationale citing the partial-analysis origin.",
+    "The file is now in partiallyAnalyzedFiles, NOT in unparseableFiles (parsing succeeded; only the SOURCE-map status is partial)."
+  ],
+  "notes": "The point of this fixture is still partial-coverage honesty. before source-map remapping honesty was 'we don't see usage' (which was a silent miss); after source-map remapping honesty is 'we see usage but trust it at MEDIUM because the bundle has no source map for remapping'. Both are honest; the after source-map remapping form gives the user more actionable information (the FIX is to enable source maps in the build)."
+}

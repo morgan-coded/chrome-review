@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Control: Broad Host",
+  "version": "0.0.1",
+  "description": "Control fixture. host_permissions is <all_urls>, but the content script only does a minimal log. Also includes a popup that loads a remote script to exercise remote-code detection.",
+  "permissions": [],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["cs.js"]
+    }
+  ]
+}

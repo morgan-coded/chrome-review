@@ -1,0 +1,17 @@
+{
+  "id": "real-focus-mode",
+  "kind": "real",
+  "source": "https://github.com/GoogleChrome/chrome-extensions-samples/tree/c4393862e164d74d1b6112ced19f2a2bbe26506c/functional-samples/tutorial.focus-mode",
+  "shape": "action + chrome.scripting.insertCSS/removeCSS on activeTab, gated by tab.url startsWith (real)",
+  "path": "corpus/real/focus-mode",
+  "declaredPermissions": ["scripting", "activeTab"],
+  "declaredHostPermissions": [],
+  "expectedUsedPermissions": ["scripting", "activeTab"],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [],
+  "knownAmbiguities": [
+    "background.js reads tab.url on the event argument of chrome.action.onClicked; Chrome provides this to the onClicked handler without the 'tabs' permission, so the analyzer must not flag 'tabs' as undeclared_but_used here (no chrome.tabs.* API is actually called)."
+  ],
+  "notes": "Evidence: chrome.action.setBadgeText, chrome.action.getBadgeText, chrome.action.onClicked, chrome.runtime.onInstalled, chrome.scripting.insertCSS, chrome.scripting.removeCSS. activeTab is declared but has no chrome.activeTab.* namespace; the engine should detect chrome.scripting.* and report activeTab as MEDIUM declared_manifest_wired."
+}

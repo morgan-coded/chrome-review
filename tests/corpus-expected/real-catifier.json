@@ -1,0 +1,19 @@
+{
+  "id": "real-catifier",
+  "kind": "real",
+  "source": "https://github.com/GoogleChrome/chrome-extensions-samples/tree/c4393862e164d74d1b6112ced19f2a2bbe26506c/functional-samples/sample.catifier",
+  "shape": "<all_urls> + declarativeNetRequest with rule_resources + no scripts at all (real, pure-DNR)",
+  "path": "corpus/real/catifier",
+  "declaredPermissions": ["declarativeNetRequest"],
+  "declaredHostPermissions": ["<all_urls>"],
+  "expectedUsedPermissions": ["declarativeNetRequest"],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [],
+  "expectedHostScopeFindings": [],
+  "knownAmbiguities": [
+    "The extension has zero script entry points — all behavior lives in rules.json. declarativeNetRequest usage is inferred from manifest.declarative_net_request.rule_resources (status: declared_manifest_wired, MEDIUM).",
+    "Both rules use unanchored urlFilter ('*.jpg', '*.jpeg') with no host-anchored signal. The DNR observed scope is effectively any-host — the analyzer correctly does NOT emit an overbroad_host_permission finding and instead surfaces a caveat explaining why (unanchored urlFilter)."
+  ],
+  "notes": "Pure declarative extension: the only logic is in rules.json. This entry validates that (a) the analyzer does not claim 'no evidence' for DNR when rule_resources are wired, (b) the rule count and action mix appear in the permission note, and (c) host-scope analysis stays silent (with a specific caveat citing unanchored urlFilter) when DNR rules target broad patterns."
+}

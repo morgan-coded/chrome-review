@@ -1,0 +1,19 @@
+{
+  "id": "control-fetch-eval",
+  "kind": "control_fixture",
+  "source": "control fixture, authored here",
+  "shape": "fetch(...) routed into eval / Function via two static shapes (arg-contains and promise-chain)",
+  "path": "corpus/control-fetch-eval",
+  "declaredPermissions": [],
+  "declaredHostPermissions": [],
+  "expectedUsedPermissions": [],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": ["fetch_into_eval_shape", "eval_call"],
+  "expectedHostScopeFindings": [],
+  "knownAmbiguities": [
+    "Three call sites should fire fetch_into_eval_shape (HIGH): the arg-contains-fetch eval, the .then(eval) chain, and the .then(t => new Function(t)()) chain.",
+    "The negative-control eval('1+1') stays as eval_call MEDIUM. The inner new Function(t)() in shapeC should be suppressed by the post-process dedupe so it does not appear as a separate function_constructor finding."
+  ],
+  "notes": "First corpus entry exercising the fetch_into_eval_shape detector end-to-end. Pattern coverage: arg-contains, promise-chain ending in identifier reference, promise-chain ending in arrow body that calls new Function."
+}

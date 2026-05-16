@@ -1,0 +1,22 @@
+{
+  "id": "derived-real-cookie-clearer-remote-script-src",
+  "kind": "derived_real",
+  "source": "https://github.com/GoogleChrome/chrome-extensions-samples/tree/c4393862e164d74d1b6112ced19f2a2bbe26506c/api-samples/cookies/cookie-clearer",
+  "shape": "cookie-clearer (real, Apache-2.0) with one added <script src=\"https://cdn.jsdelivr.net/...jquery.min.js\"> in popup.html — exercises html_remote_script_src HIGH on a real upstream popup-HTML structure",
+  "path": "corpus/derived-real/cookie-clearer-remote-script-src",
+  "declaredPermissions": ["cookies"],
+  "declaredHostPermissions": ["<all_urls>"],
+  "expectedUsedPermissions": ["cookies"],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [
+    { "permission": "tabs", "confidence": "MEDIUM" }
+  ],
+  "expectedRemoteCodeKinds": ["html_remote_script_src"],
+  "expectedHostScopeFindings": [],
+  "knownAmbiguities": [
+    "html_remote_script_src fires HIGH on the inserted https://cdn.jsdelivr.net/... script src in popup.html. The pre-existing local <script src=\"popup.js\" type=\"module\"> is unaffected: it resolves as a popup-script entry point and is walked normally.",
+    "tabs is reported as undeclared_but_used MEDIUM because host_permissions <all_urls> plausibly covers tab.url access without the tabs permission — same nuanced finding as the verbatim real-cookie-clearer entry.",
+    "host_permissions <all_urls> with no content_scripts and no DNR rules continues to hit the caveat path (no overbroad_host_permission finding emitted). The remote-code finding is independent of host-scope analysis."
+  ],
+  "notes": "First corpus entry exercising any of the eight remote-hosted-code detector kinds on a non-control fixture. Explicitly derived_real, not real: the fixture demonstrates the html_remote_script_src detector fires correctly on a real upstream popup-HTML structure carrying the canonical Chrome Web Store remote-hosted-code rejection shape (CDN-loaded library, here jQuery from jsdelivr). It is NOT evidence that any specific real published extension ships this exact popup.html. See corpus/derived-real/cookie-clearer-remote-script-src/DERIVED.md for the exact one-line diff and the trust-value disclaimer."
+}

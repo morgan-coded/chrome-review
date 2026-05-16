@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Control: Popup Only",
+  "version": "0.0.1",
+  "description": "Control fixture. Popup-only, no permissions, no chrome.* usage.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Control"
+  }
+}

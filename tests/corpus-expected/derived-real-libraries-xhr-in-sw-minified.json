@@ -1,0 +1,21 @@
+{
+  "id": "derived-real-libraries-xhr-in-sw-minified",
+  "kind": "derived_real",
+  "source": "https://github.com/GoogleChrome/chrome-extensions-samples/tree/c4393862e164d74d1b6112ced19f2a2bbe26506c/functional-samples/libraries-xhr-in-sw",
+  "shape": "libraries-xhr-in-sw with dist/background.js minified by terser AND a valid sibling source map; exercises source-map remapping source-map remapping end-to-end on a real upstream extension",
+  "path": "corpus/derived-real/libraries-xhr-in-sw-minified",
+  "declaredPermissions": ["activeTab", "sidePanel"],
+  "declaredHostPermissions": ["<all_urls>"],
+  "expectedUsedPermissions": ["sidePanel"],
+  "expectedUnusedPermissions": ["activeTab"],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [],
+  "expectedHostScopeFindings": [],
+  "knownAmbiguities": [
+    "regression coverage: dist/background.js is terser-minified and ships a valid source map (dist/background.js.map referencing dist/background.original.js, vendored alongside). The analyzer detects looksMinified, classifies the file as source_map_resolved in partiallyAnalyzedFiles, parses the minified bundle (errorRecovery), and remaps every finding's loc back to dist/background.original.js via @jridgewell/trace-mapping.",
+    "Because the source map RESOLVED, the rules engine does NOT cap evidence-derived tiers at MEDIUM here. sidePanel surfaces as declared_and_used MEDIUM (the auto-name-match from declared sidePanel permission to the chrome.sidePanel.* namespace is the MEDIUM-tier rule from initial analyzer coverage — see permission-diff.ts). It is NOT MEDIUM because of the partial-analysis cap.",
+    "activeTab surfaces as declared_no_evidence LOW: the upstream extension never calls chrome.scripting.* or chrome.tabs.* (it relies on chrome.action.onClicked + chrome.sidePanel.open instead). Same call as the unminified real-libraries-xhr-in-sw entry.",
+    "host_permissions=<all_urls> with no content_scripts hits the host-scope caveat path (cannot prove narrowness statically). Same as the unminified entry."
+  ],
+  "notes": "regression coveragefixture. The fixture's value is in exercising A7 source-map remapping end-to-end on real upstream code: every chrome.* call site reported by the analyzer carries an ORIGINAL-source loc (dist/background.original.js line/column) rather than a minified one (dist/background.js line 1, columns scattered). Compare the analyzer output to the unminified real-libraries-xhr-in-sw entry: same findings, same tiers, just remapped locations and a partiallyAnalyzedFiles entry. If you change the build script's terser options, regenerate via scripts/build-derived-bundled-fixture.mjs."
+}

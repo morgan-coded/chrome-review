@@ -1,0 +1,74 @@
+{
+  "id": "control-alias-forms",
+  "source": "control fixture, authored here",
+  "shape": "exerciser for every ApiUsageDerivation emission site (direct / local_alias / destructure / cross_module / escape_scope) plus every escape form (function_scope / top_level_let / object_property_store / return_escape). Each declared permission maps 1:1 to exactly one (namespace, derivation[, escape form]) cell, so a regression in any single emission path flips this fixture.",
+  "path": "corpus/control-alias-forms",
+  "declaredPermissions": [
+    "alarms",
+    "bookmarks",
+    "cookies",
+    "downloads",
+    "history",
+    "notifications",
+    "storage",
+    "tabs",
+    "runtime"
+  ],
+  "declaredHostPermissions": [],
+  "expectedUsedPermissions": [
+    "alarms",
+    "bookmarks",
+    "cookies",
+    "downloads",
+    "history",
+    "notifications",
+    "storage",
+    "tabs"
+  ],
+  "expectedUnusedPermissions": ["runtime"],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [],
+  "expectedHostScopeFindings": [],
+  "expectedPermissionTiers": {
+    "alarms": "HIGH",
+    "bookmarks": "HIGH",
+    "cookies": "HIGH",
+    "downloads": "MEDIUM",
+    "history": "MEDIUM",
+    "notifications": "MEDIUM",
+    "storage": "MEDIUM",
+    "tabs": "MEDIUM",
+    "runtime": "LOW"
+  },
+  "expectedApiUsages": [
+    { "api": "chrome.alarms.create", "derivedFrom": "direct" },
+    { "api": "chrome.bookmarks.getTree", "derivedFrom": "local_alias" },
+    { "api": "chrome.cookies.getAll", "derivedFrom": "destructure" },
+    { "api": "chrome.tabs.query", "derivedFrom": "cross_module" },
+    {
+      "api": "chrome.history.search",
+      "derivedFrom": "escape_scope",
+      "escapeForm": "function_scope"
+    },
+    {
+      "api": "chrome.notifications.getAll",
+      "derivedFrom": "escape_scope",
+      "escapeForm": "top_level_let"
+    },
+    {
+      "api": "chrome.storage.local.get",
+      "derivedFrom": "escape_scope",
+      "escapeForm": "object_property_store"
+    },
+    {
+      "api": "chrome.downloads.download",
+      "derivedFrom": "escape_scope",
+      "escapeForm": "return_escape"
+    }
+  ],
+  "knownAmbiguities": [
+    "regression coverage / regression case / regression case fixture. Each declared permission maps 1:1 to exactly one chrome.* namespace AND to exactly one (ApiUsageDerivation, ApiUsageEscapeForm) cell. The full mapping:\n  alarms        → direct                         (HIGH)\n  bookmarks     → local_alias                    (HIGH)\n  cookies       → destructure                    (HIGH)\n  tabs          → cross_module                   (MEDIUM, via helpers.js re-export)\n  history       → escape_scope, function_scope   (MEDIUM)\n  notifications → escape_scope, top_level_let    (MEDIUM)\n  storage       → escape_scope, object_property_store (MEDIUM)\n  downloads     → escape_scope, return_escape    (MEDIUM, via getChrome() return)\n  runtime       → declared_no_evidence           (LOW)",
+    "regression case machine-assertion: the corpus runner reads `expectedApiUsages` and `expectedPermissionTiers` above and asserts each entry matches the parser / rules output exactly. A silent drop of any derivation or form — or a tier regression — flips the scoring."
+  ],
+  "notes": "Corpus-level validation that every ApiUsageDerivation has at least one real emission site AND that each listed escape form is actually produced by the parser. Before alias-return coverage, return_escape had no emission path at all; after regression case, the downloads row exercises it end-to-end. The regression case machine assertions in tests/corpus/corpus.test.mjs are what make this fixture a real regression guard rather than a narrative example."
+}

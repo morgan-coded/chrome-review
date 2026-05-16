@@ -1,0 +1,25 @@
+{
+  "id": "control-remote-code-widening",
+  "kind": "control_fixture",
+  "source": "control fixture, authored here",
+  "shape": "synthetic exerciser of the remote-code coverage shapes (nested fetch→eval, Worker+Blob, setTimeout/setInterval string, document.write remote script, template-literal remote import, importScripts remote)",
+  "path": "corpus/control-remote-code-widening",
+  "declaredPermissions": [],
+  "declaredHostPermissions": [],
+  "expectedUsedPermissions": [],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [
+    "fetch_into_eval_shape",
+    "setTimeout_string_eval",
+    "dynamic_import_remote_url",
+    "remote_worker",
+    "document_write_remote_script"
+  ],
+  "knownAmbiguities": [
+    "Two distinct shapes both produce fetch_into_eval_shape: the nested-async fetch().then(async r => eval(await r.text())) chain and the inline-fetch new Worker(URL.createObjectURL(new Blob([fetched]))). The corpus expectation only requires the kind to appear at least once.",
+    "The template-literal remote import emits dynamic_import_remote_url at LOW (host known, path partly dynamic), while the literal importScripts remote URL emits remote_worker at HIGH. Both are intentional and distinct.",
+    "popup.js ends up walked via the popup.html script discovery path; bg.js is the service worker entry point. document_write_remote_script comes from popup.js and the rest from bg.js."
+  ],
+  "notes": "Control fixture. Each top-level statement in bg.js + popup.js is one detector under test. The expectation enumerates every kind expected; UNHELPFUL fires if any kind is missing. Tier-rationale comments live adjacent to each detector in packages/parser/src/ast-walker.ts."
+}

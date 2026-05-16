@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "Control: Declared But Unused",
+  "version": "0.0.1",
+  "description": "Control fixture. Declares 'bookmarks' but never uses chrome.bookmarks.*. Declares 'tabs' and uses it. Useful to verify LOW-confidence reporting for the unused declaration.",
+  "permissions": ["tabs", "bookmarks"],
+  "action": { "default_popup": "popup.html" }
+}

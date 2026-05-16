@@ -1,0 +1,21 @@
+{
+  "id": "control-dnr-narrow-host",
+  "source": "control fixture, authored here",
+  "shape": "declared <all_urls> + DNR rules all anchored to specific hosts",
+  "path": "corpus/control-dnr-narrow-host",
+  "declaredPermissions": ["declarativeNetRequest"],
+  "declaredHostPermissions": ["<all_urls>"],
+  "expectedUsedPermissions": ["declarativeNetRequest"],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [],
+  "expectedHostScopeFindings": [
+    { "kind": "overbroad_host_permission", "confidence": "LOW" }
+  ],
+  "knownAmbiguities": [
+    "DNR rules use only anchored urlFilters (||tracker.example.com^, |https://ads.example.com/...) and requestDomains, contributing 4 distinct hosts (tracker.example.com, ads.example.com, evil.example.net, tracker-cdn.example.org). The host-scope rule narrows from DNR alone (no content_scripts present) and emits overbroad_host_permission LOW.",
+    "Tier rule: ≥3 distinct observed hosts under a broad declaration → partially_broader_declared → LOW (substantial supporting evidence; some unexplained breadth remains). ≤2 distinct observed hosts → strictly_broader_declared → MEDIUM. Pre-A6 the tier was always MEDIUM regardless of evidence count.",
+    "If any DNR rule used regexFilter or an unanchored urlFilter, the rule would instead stay silent (with a caveat) — as it does on real-catifier."
+  ],
+  "notes": "Positive DNR-informed host-narrowing case. Complements control-overbroad-host (which narrows from content_scripts) and real-catifier (which stays silent because DNR scope is unanchored)."
+}

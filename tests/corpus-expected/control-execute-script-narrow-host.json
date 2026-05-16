@@ -1,0 +1,21 @@
+{
+  "id": "control-execute-script-narrow-host",
+  "source": "control fixture, authored here",
+  "shape": "broad <all_urls> declaration narrowed at runtime by a chrome.tabs.query({url: 'https://example.com/*'}, cb) callback that threads tabId into chrome.scripting.executeScript — exercises the regression case executeScript-derived observed-scope contribution end-to-end",
+  "path": "corpus/control-execute-script-narrow-host",
+  "declaredPermissions": ["scripting", "activeTab"],
+  "declaredHostPermissions": ["<all_urls>"],
+  "expectedUsedPermissions": ["scripting", "activeTab"],
+  "expectedUnusedPermissions": [],
+  "expectedUndeclaredButUsed": [{ "permission": "tabs", "confidence": "MEDIUM" }],
+  "expectedRemoteCodeKinds": [],
+  "expectedHostScopeFindings": [
+    { "kind": "overbroad_host_permission", "confidence": "LOW" }
+  ],
+  "knownAmbiguities": [
+    "regression coverage: the only executeScript site lives inside a chrome.tabs.query({url: 'https://example.com/*'}, cb) callback. The parser must mark the ExecuteScriptInjection with contributedHostPattern='https://example.com/*' and host-scope must fold that pattern's host into observedPatterns as 'exec:example.com'. Pre-regression case this would have been silent (no contribution, LOW caveat only).",
+    "host-scope tier: <all_urls> + 1 distinct exec-derived host = strictly_broader_declared → MEDIUM pre-downweight. activeTab + scripting both declared → drops one tier to LOW. The finding still exists (the declaration IS broader than the observable executeScript surface) but at LOW confidence, which is the honest signal: 'we can justify some of it; the rest you should review manually.'",
+    "chrome.tabs.query counts as a chrome.tabs namespace usage so `tabs` surfaces as undeclared_but_used MEDIUM (the nuanced tier from initial analyzer work). Not a regression — tabs.query doesn't actually require the permission to run; only tab.url/title/favIconUrl do, and this fixture reads .id only."
+  ],
+  "notes": "Corpus-level validation of the regression case contribution path. The contribution caveat emitted alongside the finding names the threaded pattern explicitly. If the contribution path broke, this fixture would either (a) lose the 'exec:example.com' observedPattern entry (finding becomes purely synthetic) or (b) drop back to the pre-regression case LOW caveat-only path."
+}

@@ -1,0 +1,45 @@
+{
+  "name": "chrome-review",
+  "version": "0.1.0",
+  "description": "Pre-submission auditor for Chrome Web Store (Manifest V3) extensions. Static analysis: permission-to-usage diff, remote-hosted-code detection, host-permission overbreadth, source-map-aware bundled-code honesty. No extension code is executed. No telemetry.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/morgan-coded/Chrome-Review.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/morgan-coded/Chrome-Review#readme",
+  "bugs": "https://github.com/morgan-coded/Chrome-Review/issues",
+  "keywords": [
+    "chrome-extension",
+    "chrome-web-store",
+    "cws",
+    "mv3",
+    "manifest-v3",
+    "static-analysis",
+    "permissions",
+    "audit",
+    "cli"
+  ],
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "chrome-review": "dist/index.js"
+  },
+  "files": ["dist/**/*.js", "dist/**/*.d.ts", "schema/**/*.json", "LICENSE", "README.md"],
+  "engines": {
+    "node": "^20 || ^22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@chrome-review/parser": "0.1.0",
+    "@chrome-review/rules": "0.1.0",
+    "@chrome-review/types": "0.1.0",
+    "tar": "^7.5.13"
+  }
+}

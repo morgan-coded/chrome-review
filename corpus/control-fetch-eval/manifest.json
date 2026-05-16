@@ -1,0 +1,7 @@
+{
+  "manifest_version": 3,
+  "name": "Control: fetch -> eval",
+  "version": "0.0.1",
+  "description": "Control fixture. Background script demonstrates two static shapes that route remote code into eval/Function: an arg-contains-fetch shape and a promise-chain shape ending in eval.",
+  "background": { "service_worker": "bg.js", "type": "module" }
+}

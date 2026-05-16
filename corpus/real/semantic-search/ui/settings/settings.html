@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Semantic Finder Settings</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Semantic Finder Settings</h1>
+
+      <section class="card">
+        <h2>AI support</h2>
+        <label class="row">
+          <input id="aiEnabled" type="checkbox" />
+          <span>Enable AI support (HyDE / Llama query optimization)</span>
+        </label>
+        <p class="hint">
+          When enabled, your query can be expanded/optimized using the on-device Llama model before embedding search.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Ranking and thresholds</h2>
+
+        <div class="grid">
+          <label>
+            <div class="lbl">Semantic threshold</div>
+            <input id="semanticThreshold" type="number" min="0" max="1" step="0.01" />
+            <div class="hint">Minimum cosine similarity for semantic fallback matches (used when no lexical hit).</div>
+          </label>
+
+          <label>
+            <div class="lbl">Top N (keyword mode)</div>
+            <input id="topNKeyword" type="number" min="10" max="1000" step="10" />
+            <div class="hint">How many results to keep for short queries (1-2 keywords).</div>
+          </label>
+
+          <label>
+            <div class="lbl">Top N (normal)</div>
+            <input id="topNNormal" type="number" min="10" max="500" step="10" />
+            <div class="hint">How many results to keep for question-like queries.</div>
+          </label>
+
+          <label>
+            <div class="lbl">Highlighted results</div>
+            <input id="highlightCount" type="number" min="1" max="50" step="1" />
+            <div class="hint">How many top results get highlighted on the page.</div>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Temporal boost</h2>
+        <label class="row">
+          <input id="temporalBoostEnabled" type="checkbox" />
+          <span>Enable temporal boost for "first / earliest / oldest" queries</span>
+        </label>
+
+        <label style="display:block; margin-top:10px;">
+          <div class="lbl">Temporal boost value</div>
+          <input id="temporalBoostValue" type="number" min="0" max="2" step="0.05" />
+          <div class="hint">Extra score added to chunks containing early-history indicators when a temporal query is detected.</div>
+        </label>
+      </section>
+
+      <div class="actions">
+        <button id="save" type="button">Save</button>
+        <button id="default" type="button" class="secondary">Default (recommended)</button>
+        <button id="reset" type="button" class="secondary">Revert changes</button>
+        <span id="status"></span>
+      </div>
+    </div>
+
+    <script src="settings.js"></script>
+  </body>
+</html>

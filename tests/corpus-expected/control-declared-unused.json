@@ -1,0 +1,14 @@
+{
+  "id": "control-declared-unused",
+  "source": "control fixture, authored here",
+  "shape": "declared but apparently unused permission",
+  "path": "corpus/control-declared-unused",
+  "declaredPermissions": ["tabs", "bookmarks"],
+  "declaredHostPermissions": [],
+  "expectedUsedPermissions": ["tabs"],
+  "expectedUnusedPermissions": ["bookmarks"],
+  "expectedUndeclaredButUsed": [],
+  "expectedRemoteCodeKinds": [],
+  "knownAmbiguities": [],
+  "notes": "tabs should be HIGH used. bookmarks should be LOW declared_no_evidence. This is the canonical case that motivates the tool."
+}

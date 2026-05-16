@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "Control: Storage Heavy",
+  "version": "0.0.1",
+  "description": "Control fixture. chrome.storage.* used in many places.",
+  "permissions": ["storage"],
+  "action": { "default_popup": "popup.html" }
+}

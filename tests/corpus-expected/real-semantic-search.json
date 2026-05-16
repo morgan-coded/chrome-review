@@ -1,0 +1,36 @@
+{
+  "id": "real-semantic-search",
+  "kind": "real",
+  "source": "https://github.com/atMiaobo/SemanticSearch/tree/5da115e3b6327905c25a6365bc99c436c9c63537",
+  "shape": "Semantic Finder MV3 extension with activeTab/scripting declared but no static evidence, storage/offscreen/tabs usage, <all_urls> content script, and wasm-unsafe-eval CSP (real)",
+  "path": "corpus/real/semantic-search",
+  "declaredPermissions": ["activeTab", "scripting", "storage", "offscreen"],
+  "declaredHostPermissions": ["<all_urls>"],
+  "expectedUsedPermissions": ["storage", "offscreen"],
+  "expectedUnusedPermissions": ["activeTab", "scripting"],
+  "expectedUndeclaredButUsed": [
+    { "permission": "tabs", "confidence": "MEDIUM" }
+  ],
+  "expectedRemoteCodeKinds": [],
+  "expectedHostScopeFindings": [],
+  "expectedPermissionTiers": {
+    "activeTab": "LOW",
+    "scripting": "LOW",
+    "storage": "HIGH",
+    "offscreen": "HIGH",
+    "tabs": "MEDIUM"
+  },
+  "expectedPartiallyAnalyzedFiles": [],
+  "expectedApiUsages": [
+    { "api": "chrome.storage.local.get", "derivedFrom": "direct" },
+    { "api": "chrome.offscreen.createDocument", "derivedFrom": "direct" },
+    { "api": "chrome.tabs.query", "derivedFrom": "direct" }
+  ],
+  "knownAmbiguities": [
+    "activeTab and scripting are declared but no chrome.scripting.* call is present. The analyzer should report LOW declared_no_evidence, not proof of true non-use; activeTab may still be intentional for user-gesture tab access.",
+    "chrome.tabs.* usage is present in the popup. The analyzer reports tabs as undeclared_but_used at MEDIUM because basic tabs methods do not always require the tabs permission and may be covered by host/activeTab context depending on the accessed fields.",
+    "host_permissions declares <all_urls>, but content_scripts.matches also uses <all_urls>. This is a broad-scope calibration case where the host-scope rule should not emit an overbroad_host_permission finding.",
+    "The manifest CSP contains 'wasm-unsafe-eval', which Chrome documents as part of the MV3 extension-pages minimum CSP. It should not be treated as plain 'unsafe-eval'."
+  ],
+  "notes": "Real MIT-licensed MV3 entry added from internal CLI evaluation. It closes the declared_unused real/real_partial breadth deferral with conservative LOW-confidence expectations and preserves the distinction between static absence of evidence and proof of non-use."
+}
